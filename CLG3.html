@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sathyabama University</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        /* Top Header */
+
+        .top-header{
+            background-color:#990033;
+            color:white;
+            text-align:center;
+            padding:10px;
+            font-size:14px;
+            font-weight:bold;
+        }
+
+        /* Main Header */
+
+        header{
+            background-color:#8B0033;
+            color:white;
+            padding:20px 60px;
+        }
+
+        .header-container{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+        }
+
+        .logo-section{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .logo-section img{
+            width:90px;
+            height:90px;
+            object-fit:contain;
+        }
+
+        .logo-text h1{
+            font-size:55px;
+            letter-spacing:2px;
+        }
+
+        .logo-text p{
+            font-size:15px;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:30px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+            font-size:16px;
+        }
+
+        nav ul li a:hover{
+            color:orange;
+        }
+        .scroll{
+    animation: scroll 10s linear infinite;
+    }
+
+    @keyframes scroll{
+       from{
+          transform: translateX(100%);
+       }
+       to{
+        transform: translateX(-100%);
+       } 
+}
+        /* Hero Section */
+
+        .hero{
+            position:relative;
+        }
+
+        .hero img{
+            width:100%;
+            height:550px;
+            object-fit:cover;
+            display:block;
+        }
+
+        .hero-content{
+            position:absolute;
+            top:50%;
+            left:8%;
+            transform:translateY(-50%);
+
+            background-color:rgba(0,0,0,0.5);
+
+            color:white;
+
+            padding:30px;
+
+            border-radius:10px;
+
+            max-width:500px;
+        }
+
+        .hero-content h2{
+            font-size:45px;
+            margin-bottom:15px;
+        }
+
+        .hero-content p{
+            font-size:18px;
+            line-height:1.6;
+            margin-bottom:20px;
+        }
+
+        .hero-content button{
+            background-color:orange;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:5px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        .hero-content button:hover{
+            background-color:#ff8c00;
+        }
+
+
+        /* Latest News */
+
+        .news-section{
+            padding:60px;
+            background:#f3f3f3;
+        }
+
+        .news-section h2{
+            font-size:45px;
+            margin-bottom:40px;
+            color:#444;
+        }
+
+        .news-container{
+            display:flex;
+            gap:40px;
+            flex-wrap:wrap;
+        }
+
+        .main-news{
+            flex:2;
+            display:flex;
+            background:white;
+        }
+
+        .main-news img{
+            width:50%;
+            height:350px;
+            object-fit:cover;
+        }
+
+        .news-content{
+            padding:30px;
+        }
+
+        .news-tag{
+            background:#8B0033;
+            color:white;
+            padding:8px 12px;
+            border-radius:5px;
+            font-size:14px;
+        }
+
+        .news-date{
+            margin-top:20px;
+            color:gray;
+        }
+
+        .news-content h3{
+            margin:20px 0;
+            font-size:32px;
+            color:#333;
+        }
+
+        .news-content a{
+            text-decoration:none;
+            color:orange;
+            font-weight:bold;
+            font-size:20px;
+        }
+
+        /* ==========================
+   Statistics Section
+========================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    margin:60px;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+.stat-box{
+    background:#991b43;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+    transition:0.3s;
+}
+
+.stat-box:nth-child(even){
+    background:#7f1438;
+}
+
+.stat-box:hover{
+    background:#5c0e28;
+}
+
+.stat-box h1{
+    font-size:60px;
+    margin-bottom:25px;
+    font-weight:bold;
+}
+
+.stat-box p{
+    font-size:20px;
+    line-height:1.5;
+}
+        /* Updates */
+
+        .news-updates{
+            flex:1;
+            background:white;
+        }
+
+        .update-header{
+            background:#2f445a;
+            color:white;
+            padding:20px;
+            font-size:30px;
+        }
+
+        .update-box{
+            padding:25px;
+            border-bottom:1px solid lightgray;
+        }
+
+        .update-box h4{
+            margin-bottom:10px;
+            color:#333;
+        }
+
+        .update-box p{
+            color:gray;
+        }
+         
+       /*=================================
+      CAMPUS PLACEMENTS
+=================================*/
+
+.placements{
+
+    background:#8B1038;
+    padding:45px 0 50px;
+    text-align:center;
+
+}
+
+.placements h2{
+
+    color:white;
+    font-size:34px;
+    font-weight:300;
+    margin-bottom:40px;
+
+}
+
+.placements h2 span{
+
+    font-weight:bold;
+
+}
+
+.placement-grid{
+
+    width:68%;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:18px;
+
+}
+
+.company{
+
+    background:white;
+
+    width:175px;
+    height:95px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin:auto;
+
+}
+
+.company img{
+
+    width:130px;
+    max-height:60px;
+    object-fit:contain;
+
+}
+
+.company:hover{
+
+    transform:scale(1.03);
+    transition:.3s;
+
+}
+
+/* Slider Dots */
+
+.slider-dots{
+
+    margin-top:40px;
+
+}
+
+.slider-dots span{
+
+    display:inline-block;
+
+    width:14px;
+    height:14px;
+
+    border:2px solid white;
+
+    border-radius:50%;
+
+    margin:0 6px;
+
+}
+
+.slider-dots .active{
+
+    background:white;
+
+}
+
+/* Tablet */
+
+@media(max-width:1200px){
+
+.placement-grid{
+
+width:90%;
+grid-template-columns:repeat(3,1fr);
+
+}
+
+.company{
+
+width:170px;
+
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.placement-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.company{
+
+width:150px;
+height:85px;
+
+}
+
+.company img{
+
+width:110px;
+
+}
+
+}
+        /* Footer */
+
+        footer{
+            background:#243447;
+            color:white;
+            padding:50px 60px;
+        }
+
+        .footer-container{
+            display:flex;
+            justify-content:space-between;
+            flex-wrap:wrap;
+            gap:30px;
+        }
+
+        .footer-column{
+            width:220px;
+        }
+
+        .footer-column h3{
+            color:orange;
+            margin-bottom:20px;
+        }
+
+        .footer-column ul{
+            list-style:none;
+        }
+
+        .footer-column ul li{
+            margin-bottom:12px;
+        }
+
+        .footer-column ul li a{
+            color:white;
+            text-decoration:none;
+        }
+
+        .footer-column ul li a:hover{
+            color:orange;
+        }
+
+        .footer-logo{
+            width:90px;
+            margin-bottom:20px;
+        }
+
+
+        /* Copyright */
+
+        .copyright{
+            background:#1b2735;
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+
+
+        /* Responsive */
+
+        @media(max-width:768px){
+
+            .main-news{
+                flex-direction:column;
+            }
+
+            .main-news img{
+                width:100%;
+            }
+
+            .footer-container{
+                flex-direction:column;
+            }
+        }
+    
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Top Header -->
+
+    <div class="top-header">
+        ADMISSIONS UG & PG 2026 - APPLY NOW
+    </div>
+
+    <!-- Main Header -->
+
+    <header>
+
+        <div class="header-container">
+
+            <div class="logo-section">
+
+                <img src="https://www.sathyabama.ac.in/sites/default/files/inline-images/NewRGB_0.jpg">
+
+                <div class="logo-text">
+
+                    <h1>SATHYABAMA</h1>
+
+                    <p>Institute of Science and Technology</p>
+
+                    <p>(Deemed to be University)</p>
+
+                    <p>Category - 1 University by UGC</p>
+
+                </div>
+
+
+            </div>
+
+            <nav>
+
+                <ul>
+
+                    <li><a href="#">ABOUT US</a></li>
+
+                    <li><a href="#">ACADEMICS</a></li>
+
+                    <li><a href="#">ADMISSIONS</a></li>
+
+                    <li><a href="#">RESEARCH</a></li>
+
+                    <li><a href="#">PLACEMENTS</a></li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- Hero Section -->
+    <div class="news">
+
+    <marquee>
+        NEWS UPDATE : Admissions Open 2026 |
+        Sathyabama ranked among top universities |
+        NAAC A++ Accredited |
+        Welcome to Sathyabama Institute of Science and Technology
+    </marquee>
+
+</div>
+
+
+    <section class="hero">
+
+        <img src="https://www.sathyabama.ac.in/sites/default/files/inline-images/SIST---Computing-Web-Banner-%281600x600px%29.jpg">
+        <div class="hero-content">
+
+        
+        </div>
+        
+    </section>
+        <!-- Latest News Section -->
+
+    <section class="news-section">
+
+        <h2>Latest NEWS</h2>
+
+        <div class="news-container">
+
+            <!-- Left News Card -->
+
+            <div class="main-news">
+<img src="https://www.sathyabama.ac.in/sites/default/files/2026-04/WhatsApp%20Image%202026-04-24%20at%2010.01.15%20AM.jpeg">
+                <div class="news-content">
+
+                    <span class="news-tag">CAMPUS NEWS</span>
+
+                    <p class="news-date">Sun, 10/05/2026 - 09:05</p>
+
+                    <h3>38 Years of Academic Excellence - Happy Founders Day</h3>
+
+                    <a href="#">Read More →</a>
+
+                </div>
+
+            </div>
+
+            <!-- Right Updates -->
+
+            <div class="news-updates">
+
+                <div class="update-header">
+                    NEWS UPDATE
+                </div>
+
+                <div class="update-box">
+
+                    <h4>Admissions UG & PG 2026 - Apply Now</h4>
+
+                    <p>Sat, 25/04/2026 - 11:35</p>
+
+                </div>
+
+                <div class="update-box">
+
+                    <h4>38 Years of Academic Excellence</h4>
+
+                    <p>Sun, 10/05/2026 - 09:05</p>
+
+                </div>
+
+                <div class="update-box">
+
+                    <h4>NIRF - Ranked Among India's Top Institutions</h4>
+
+                    <p>Latest Update</p>
+
+                </div>
+                <!-- Statistics Section -->
+
+<section class="stats">
+
+    <div class="stat-box">
+        <h1>16148+</h1>
+        <p>Scopus</p>
+    </div>
+
+    <div class="stat-box">
+        <h1>7790+</h1>
+        <p>Web of Science</p>
+    </div>
+
+    <div class="stat-box">
+        <h1>850+</h1>
+        <p>Patents Filed</p>
+    </div>
+
+    <div class="stat-box">
+        <h1>525+</h1>
+        <p>Patents Published</p>
+    </div>
+
+    <div class="stat-box">
+        <h1>300+</h1>
+        <p>Patents Granted</p>
+    </div>
+
+    <div class="stat-box">
+        <h1>22+</h1>
+        <p>Technology Transfer</p>
+    </div>
+
+</section>
+
+
+</section>
+            </div>
+
+        </div>
+
+    </section>
+    <!-- ========================= -->
+<!-- CAMPUS PLACEMENTS -->
+<!-- ========================= -->
+
+<section class="placements">
+
+    <h2>Campus <span>PLACEMENTS</span></h2>
+
+    <div class="placement-grid">
+
+       <div class="company"><img src="images/softgen.png"></div>
+        <div class="company"><img src="images/syntel.png"></div>
+        <div class="company"><img src="images/tatachem.png"></div>
+        <div class="company"><img src="images/trianz.png"></div>
+        <div class="company"><img src="images/titan.png"></div>
+        <div class="company"><img src="images/tataelxsi.png"></div>
+
+        <div class="company"><img src="images/tvs.png"></div>
+        <div class="company"><img src="images/thermax.png"></div>
+        <div class="company"><img src="images/ustech.png"></div>
+        <div class="company"><img src="images/unitedonline.png"></div>
+        <div class="company"><img src="images/unicon.png"></div>
+        <div class="company"><img src="images/valeo.png"></div>
+
+        <div class="company"><img src="images/vt.png"></div>
+        <div class="company"><img src="images/virtusa.png"></div>
+        <div class="company"><img src="images/wipro.png"></div>
+        <div class="company"><img src="images/wiprolighting.png"></div>
+        <div class="company"><img src="images/nagarjuna.png"></div>
+        <div class="company"><img src="images/nokia.png"></div>
+    </div>
+
+    <div class="slider-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-column">
+
+             <p>
+                    Sathyabama Institute of Science and Technology.
+                    Category - 1 University by UGC.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>ABOUT US</h3>
+
+                <ul>
+
+                    <li><a href="#">Vision and Mission</a></li>
+
+                    <li><a href="#">Overview</a></li>
+
+                    <li><a href="#">Founder Chancellor</a></li>
+
+                    <li><a href="#">Governance</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>ACADEMICS</h3>
+
+                <ul>
+
+                    <li><a href="#">Programmes Offered</a></li>
+
+                    <li><a href="#">Faculty</a></li>
+
+                    <li><a href="#">Library</a></li>
+
+                    <li><a href="#">Events</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>ADMISSIONS</h3>
+
+                <ul>
+
+                    <li><a href="#">Under Graduate</a></li>
+
+                    <li><a href="#">Post Graduate</a></li>
+
+                    <li><a href="#">Online Learning</a></li>
+
+                    <li><a href="#">FAQ</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>RESEARCH</h3>
+
+                <ul>
+
+                    <li><a href="#">Ph.D</a></li>
+
+                    <li><a href="#">Research Centres</a></li>
+
+                    <li><a href="#">Publications</a></li>
+
+                    <li><a href="#">Patents</a></li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Copyright -->
+
+    <div class="copyright">
+
+        Copyright © 2026 Sathyabama Institute of Science and Technology.
+        All Rights Reserved.
+
+    </div>
+
+
+    
+
+</body>
+</html>
